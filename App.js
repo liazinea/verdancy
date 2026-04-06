@@ -1,20 +1,28 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from "expo-status-bar";
+import Navigation from "./routes/Navigation";
+import { useFonts } from "expo-font";
+import { SafeAreaView, StyleSheet } from "react-native";
+import { ActionSheetProvider } from "@expo/react-native-action-sheet";
 
 export default function App() {
+  const [fontsLoaded] = useFonts({
+    Bowlby: require("./assets/fonts/BowlbyOneSC-Regular.ttf"),
+    Lavishly: require("./assets/fonts/LavishlyYours-Regular.ttf"),
+    Darker: require("./assets/fonts/DarkerGrotesque-VariableFont_wght.ttf"),
+  });
+
+  if (!fontsLoaded) return null;
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <ActionSheetProvider>
+      <SafeAreaView style={styles.app}>
+        <StatusBar style="auto" />
+        <Navigation />
+      </SafeAreaView>
+    </ActionSheetProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  app: { flex: 1, backgroundColor: "#1E2633" },
 });
